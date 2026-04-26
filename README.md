@@ -1,6 +1,6 @@
 # Hospital Management System 🏥
 
-A full-stack web application designed for Activity 2. This project manages patient appointments, doctor records, and administrative tasks using the **MVC (Model-View-Controller)** architectural pattern.
+A full-stack web application designed for WDAD. This project manages patient appointments, doctor records, and administrative tasks using the **MVC (Model-View-Controller)** architectural pattern.
 
 ## 🚀 Features (5+ Functional Pages)
 1. **Home Page**: Overview of hospital services and navigation.
