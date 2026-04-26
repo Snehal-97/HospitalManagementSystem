@@ -1,0 +1,79 @@
+@model HospitalManagementSystem.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h2 class="mb-4">Admin Dashboard</h2>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card bg-primary text-white shadow">
+            <div class="card-body">
+                <h5 class="card-title">Total Patients</h5>
+                <h2 class="display-4">@Model.TotalPatients</h2>
+            </div>
+            <div class="card-footer d-flex align-items-center justify-content-between">
+                <a class="small text-white stretched-link" asp-controller="Patient" asp-action="Index">View Details</a>
+                <div class="small text-white">➔</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card bg-success text-white shadow">
+            <div class="card-body">
+                <h5 class="card-title">Total Doctors</h5>
+                <h2 class="display-4">@Model.TotalDoctors</h2>
+            </div>
+            <div class="card-footer d-flex align-items-center justify-content-between">
+                <a class="small text-white stretched-link" asp-controller="Doctor" asp-action="Index">View Details</a>
+                <div class="small text-white">➔</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card bg-info text-white shadow">
+            <div class="card-body">
+                <h5 class="card-title">Total Appointments</h5>
+                <h2 class="display-4">@Model.TotalAppointments</h2>
+            </div>
+            <div class="card-footer d-flex align-items-center justify-content-between">
+                <a class="small text-white stretched-link" asp-controller="Appointment" asp-action="Index">View Details</a>
+                <div class="small text-white">➔</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4 class="mt-4">Today's Appointments</h4>
+<hr />
+@if (Model.TodaysAppointments.Count > 0)
+{
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Time</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var app in Model.TodaysAppointments)
+            {
+                <tr>
+                    <td>@app.PatientName</td>
+                    <td>@app.DoctorName</td>
+                    <td>@app.AppointmentDate.ToString("t")</td>
+                    <td>@app.Status</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">No appointments scheduled for today.</div>
+}

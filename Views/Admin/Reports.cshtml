@@ -1,0 +1,92 @@
+@model HospitalManagementSystem.Models.ReportViewModel
+
+@{
+    ViewData["Title"] = "Reports";
+}
+
+<h2 class="mb-4">System Reports</h2>
+
+<form asp-action="Reports" method="get" class="mb-5">
+    <div class="input-group">
+        <input type="text" name="searchTerm" class="form-control" placeholder="Search by Patient or Doctor Name..." value="@Model.SearchTerm" />
+        <button type="submit" class="btn btn-primary">Search / Filter</button>
+        <a asp-action="Reports" class="btn btn-secondary">Clear</a>
+    </div>
+</form>
+
+<ul class="nav nav-tabs" id="reportTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active fw-bold" id="patients-tab" data-bs-toggle="tab" data-bs-target="#patients" type="button" role="tab" aria-controls="patients" aria-selected="true">Patients Report</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link fw-bold" id="appointments-tab" data-bs-toggle="tab" data-bs-target="#appointments" type="button" role="tab" aria-controls="appointments" aria-selected="false">Appointments Report</button>
+    </li>
+</ul>
+
+<div class="tab-content" id="reportTabsContent">
+    <div class="tab-pane fade show active p-3 border border-top-0 bg-white" id="patients" role="tabpanel" aria-labelledby="patients-tab">
+        @if (Model.Patients.Any())
+        {
+            <table class="table table-striped table-sm">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Contact</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model.Patients)
+                    {
+                        <tr>
+                            <td>@p.PatientId</td>
+                            <td>@p.Name</td>
+                            <td>@p.Age</td>
+                            <td>@p.Gender</td>
+                            <td>@p.Contact</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p>No patients found.</p>
+        }
+    </div>
+
+    <div class="tab-pane fade p-3 border border-top-0 bg-white" id="appointments" role="tabpanel" aria-labelledby="appointments-tab">
+        @if (Model.Appointments.Any())
+        {
+            <table class="table table-striped table-sm">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var a in Model.Appointments)
+                    {
+                        <tr>
+                            <td>@a.AppointmentId</td>
+                            <td>@a.PatientName</td>
+                            <td>@a.DoctorName</td>
+                            <td>@a.AppointmentDate.ToString("g")</td>
+                            <td>@a.Status</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p>No appointments found.</p>
+        }
+    </div>
+</div>

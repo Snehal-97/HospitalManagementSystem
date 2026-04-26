@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center mt-5">
+    <h1 class="display-4 text-primary fw-bold">Welcome to Hospital Management System</h1>
+    <p class="lead mt-3">A complete solution for managing patients, doctors, and appointments.</p>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center border-primary">
+            <div class="card-body">
+                <h5 class="card-title text-primary">Patients</h5>
+                <p class="card-text">Register new patients and manage existing records.</p>
+                <a href="/Patient" class="btn btn-primary">Manage Patients</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center border-success">
+            <div class="card-body">
+                <h5 class="card-title text-success">Doctors</h5>
+                <p class="card-text">View and manage doctor schedules and details.</p>
+                <a href="/Doctor" class="btn btn-success">Manage Doctors</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center border-info">
+            <div class="card-body">
+                <h5 class="card-title text-info">Appointments</h5>
+                <p class="card-text">Book and track patient appointments easily.</p>
+                <a href="/Appointment" class="btn btn-info">Book Appointment</a>
+            </div>
+        </div>
+    </div>
+</div>
